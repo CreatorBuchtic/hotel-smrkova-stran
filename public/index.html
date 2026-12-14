@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horský hotel Smrková stráň, Jeseníky</title>
+<meta name="description" content="Horský hotel s osmi pokoji na hřebeni Jeseníků. Online rezervace, ceník, sněhové zpravodajství a tipy na túry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'><rect width='30' height='20' fill='white'/><rect y='7' width='30' height='6' fill='%23C8102E'/></svg>">
+</head>
+<body data-page="home">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="site-header over" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Smrková stráň, úvodní stránka">
+      <span class="stripe red" aria-hidden="true"></span>
+      <span class="logo-text">Smrková stráň<small>horský hotel, 1 180 m</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Hlavní navigace">
+      <a href="/pokoje" class="red">Pokoje</a>
+      <a href="/cenik" class="blue">Ceník</a>
+      <a href="/okoli" class="green">Okolí</a>
+      <a href="/o-nas" class="yellow">O nás</a>
+      <a href="/kontakt" class="red">Kontakt</a>
+      <a href="/rezervace" class="btn-book">Rezervovat pokoj</a>
+    </nav>
+  </div>
+</header>
+<main id="obsah">
+<header class="hero">
+  <img class="hero-photo" src="/img/hotel-2400.webp" srcset="/img/hotel-1200.webp 1200w, /img/hotel-2400.webp 2400w" sizes="100vw"
+       alt="Dřevěné chaty hotelu v zasněženém smrkovém lese pod hřebenem" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-place">Horský hotel v Jeseníkách</p>
+      <h1>Smrková<br>stráň</h1>
+      <p class="hero-lead">Dřevěné chaty v lese těsně pod hřebenem. Ráno vyjdete ze dveří na sjezdovku nebo na značenou cestu, večer se vrátíte ke kamnům.</p>
+    </div>
+    <nav class="signpost" aria-label="Rozcestník">
+      <div class="sign-head"><strong>Smrková stráň</strong><span>1 180 m</span></div>
+      <a class="sign" href="/pokoje"><span class="stripe red"></span>Pokoje<small><span data-room-count>8</span> pokojů</small></a>
+      <a class="sign" href="/cenik"><span class="stripe blue"></span>Ceník<small>od <span data-min-price>1 700 Kč</span></small></a>
+      <a class="sign" href="/okoli"><span class="stripe green"></span>Okolí<small>3 trasy</small></a>
+      <a class="sign" href="/o-nas"><span class="stripe yellow"></span>O nás<small>od 1936</small></a>
+      <span class="pole" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<section class="quick-band" aria-labelledby="quickTitle">
+  <div class="wrap quick-inner">
+    <h2 id="quickTitle">Kdy přijedete?</h2>
+    <form class="quick" id="quick" action="/rezervace" method="get">
+      <label>Příjezd<input type="date" name="from" required></label>
+      <label>Odjezd<input type="date" name="to" required></label>
+      <label>Hosté
+        <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+      <button class="btn yellow" type="submit">Zobrazit volné pokoje</button>
+    </form>
+  </div>
+</section>
+
+<section class="today" aria-labelledby="todayTitle">
+  <div class="wrap today-inner">
+    <h2 id="todayTitle" class="today-title"><span class="stripe green" aria-hidden="true"></span>Dnes na hřebeni</h2>
+    <div class="today-item">
+      <p class="today-label">Sníh</p>
+      <p class="today-value"><span data-snow>–</span> cm</p>
+    </div>
+    <div class="today-item">
+      <p class="today-label">Vleky</p>
+      <p data-lifts>Načítám…</p>
+    </div>
+    <div class="today-item today-news" id="news" hidden>
+      <p class="today-label">Novinka</p>
+      <p id="newsText"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap intro">
+  <div class="intro-text">
+    <h2 class="statement">Osm pokojů, jedna velká kamna a hřeben hned za dveřmi.</h2>
+    <p>Smrková stráň je malý hotel pro lidi, kteří jezdí na hory kvůli horám. Žádný wellness komplex ani animační program. Místo toho snídaně z místních surovin, sauna s oknem do lesa a recepční, která vám ráno řekne, kudy na túru podle počasí.</p>
+    <ul class="facts">
+      <li><strong>1 180 m</strong> nad mořem, na hraně lesa</li>
+      <li><strong>50 m</strong> k vleku Kamzík</li>
+      <li><strong>3 značené trasy</strong> začínají u hotelu</li>
+    </ul>
+    <a class="link-more" href="/o-nas">Jak to u nás chodí</a>
+  </div>
+  <figure class="intro-photo">
+    <img class="" src="/img/terasa-1800.webp" srcset="/img/terasa-900.webp 900w, /img/terasa-1800.webp 1800w" sizes="(max-width: 880px) 100vw, 50vw" alt="Krytá terasa hotelu s dřevěným stolem a krbem na grilování" loading="lazy">
+    <figcaption>Krytá terasa s krbem. V létě se tu griluje, v zimě suší rukavice.</figcaption>
+  </figure>
+</section>
+
+<section class="section rooms-teaser">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pokoje</h2>
+      <a class="link-more" href="/pokoje">Všech <span data-room-count>8</span> pokojů</a>
+    </div>
+    <ul class="teaser-grid" id="roomTeasers"><li class="muted">Načítám pokoje…</li></ul>
+  </div>
+</section>
+
+<section class="seasons" aria-label="Zima a léto">
+  <a class="season" href="/okoli#zima">
+    <img class="" src="/img/zima-turiste-1800.webp" srcset="/img/zima-turiste-900.webp 900w, /img/zima-turiste-1800.webp 1800w" sizes="(max-width: 880px) 100vw, 50vw" alt="Dva turisté na zasněžené cestě v lese" loading="lazy">
+    <span class="season-text"><span class="season-name">Zima</span><span>Dva vleky u hotelu, 30 km běžeckých stop a túry na sněžnicích.</span></span>
+  </a>
+  <a class="season" href="/okoli#leto">
+    <img class="" src="/img/hreben-leto-1800.webp" srcset="/img/hreben-leto-900.webp 900w, /img/hreben-leto-1800.webp 1800w" sizes="(max-width: 880px) 100vw, 50vw" alt="Turisté na travnatém horském hřebeni v létě" loading="lazy">
+    <span class="season-text"><span class="season-name">Léto</span><span>Hřebenovky, vodopády a cyklotrasy. Kola půjčujeme na recepci.</span></span>
+  </a>
+</section>
+
+<section class="section wrap quote-section">
+  <blockquote class="quote">
+    <p>„Přijeli jsme na tři dny, zůstali týden. Děti dodnes chtějí zpátky k té palandě u kamen.“</p>
+    <footer>Ukázková recenze hosta (fiktivní)</footer>
+  </blockquote>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-logo"><span class="stripe red" aria-hidden="true"></span>Smrková stráň</p>
+      <p>Horský hotel v Jeseníkách<br>Smrková stráň 1, 788 11 Kouty<br>(fiktivní adresa)</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Recepce</h2>
+      <p>Denně 7:00–22:00<br><a data-phone href="#">+420 …</a><br><a data-email href="#">recepce@…</a></p>
+    </div>
+    <nav aria-label="Odkazy v patičce">
+      <h2 class="footer-h">Stránky</h2>
+      <ul>
+        <li><a href="/pokoje">Pokoje</a></li>
+        <li><a href="/cenik">Ceník</a></li>
+        <li><a href="/rezervace">Rezervace</a></li>
+        <li><a href="/okoli">Okolí</a></li>
+        <li><a href="/o-nas">O nás</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-h">Dnes na hřebeni</h2>
+      <p><strong data-snow>–</strong> cm sněhu<br><span data-lifts></span></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Školní projekt: fiktivní hotel vytvořený pomocí vibe codingu. Fotografie z <a href="https://www.pexels.com">Pexels</a>, autoři v README.</p>
+    <a href="/admin">Administrace</a>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

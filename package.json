@@ -1,0 +1,9 @@
+{
+  "name": "hotel-smrkova-stran",
+  "version": "1.0.0",
+  "description": "Školní projekt: web fiktivního horského hotelu s rezervacemi a administrací",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2" }
+}

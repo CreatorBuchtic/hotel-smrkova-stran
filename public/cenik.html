@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceník | Smrková stráň</title>
+<meta name="description" content="Ceny pokojů horského hotelu Smrková stráň, služby navíc a storno podmínky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'><rect width='30' height='20' fill='white'/><rect y='7' width='30' height='6' fill='%23C8102E'/></svg>">
+</head>
+<body data-page="cenik">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Smrková stráň, úvodní stránka">
+      <span class="stripe red" aria-hidden="true"></span>
+      <span class="logo-text">Smrková stráň<small>horský hotel, 1 180 m</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Hlavní navigace">
+      <a href="/pokoje" class="red">Pokoje</a>
+      <a href="/cenik" aria-current="page" class="blue">Ceník</a>
+      <a href="/okoli" class="green">Okolí</a>
+      <a href="/o-nas" class="yellow">O nás</a>
+      <a href="/kontakt" class="red">Kontakt</a>
+      <a href="/rezervace" class="btn-book">Rezervovat pokoj</a>
+    </nav>
+  </div>
+</header>
+<main id="obsah">
+<section class="page-hero">
+  <img class="page-hero-photo" style="object-position:50% 60%" src="/img/udoli-zima-1800.webp" srcset="/img/udoli-zima-900.webp 900w, /img/udoli-zima-1800.webp 1800w" sizes="100vw" alt="Zasněžená louka s horskými chatami a smrkem" fetchpriority="high">
+  <div class="page-hero-shade" aria-hidden="true"></div>
+  <div class="wrap page-hero-inner">
+    <p class="crumb"><a href="/">Smrková stráň</a><span aria-hidden="true" class="crumb-sep"></span><span class="stripe blue" aria-hidden="true"></span>Ceník</p>
+    <h1>Ceník</h1>
+    <p class="page-lead">Cena je za pokoj a noc a vždy zahrnuje snídani. Na místě se doplácí jen poplatek z pobytu a služby, které si vyberete.</p>
+  </div>
+</section>
+<section class="section wrap">
+  <div class="price-layout">
+    <div>
+      <h2>Ubytování</h2>
+      <div class="table-scroll">
+        <table class="price-table">
+          <thead><tr><th scope="col">Pokoj</th><th scope="col">Pro</th><th scope="col">Za noc</th><th scope="col"><span class="sr">Rezervace</span></th></tr></thead>
+          <tbody id="priceBody"><tr><td colspan="4" class="muted">Načítám ceny…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Poplatek z pobytu <strong data-citytax>50 Kč</strong> za osobu a noc odvádíme obci Kouty.</p>
+    </div>
+
+    <aside class="calc-card">
+      <h2>Kolik zaplatím?</h2>
+      <p>Vyberte termín v rezervaci a cena se spočítá sama, i s poplatkem.</p>
+      <a class="btn yellow" href="/rezervace">Spočítat cenu pobytu</a>
+    </aside>
+  </div>
+
+  <div class="extras">
+    <h2>Služby navíc</h2>
+    <dl class="extra-list">
+      <div><dt>Polopenze (večeře o třech chodech)</dt><dd>450 Kč za osobu a den</dd></div>
+      <div><dt>Sauna s oknem do lesa, 90 minut</dt><dd>300 Kč</dd></div>
+      <div><dt>Pes nebo jiné zvíře</dt><dd>200 Kč za noc</dd></div>
+      <div><dt>Přistýlka pro dítě do 6 let</dt><dd>zdarma</dd></div>
+      <div><dt>Odvoz zavazadel rolbou z parkoviště</dt><dd>zdarma</dd></div>
+      <div><dt>Půjčení sněžnic nebo saní</dt><dd>150 Kč za den</dd></div>
+      <div><dt>Půjčení elektrokola (léto)</dt><dd>600 Kč za den</dd></div>
+    </dl>
+  </div>
+
+  <div class="terms">
+    <h2>Platba a storno</h2>
+    <ul>
+      <li>Platí se na místě při odjezdu, hotově nebo kartou.</li>
+      <li>Rezervaci můžete zdarma zrušit do 14 dnů před příjezdem. Později účtujeme 50 % ceny ubytování.</li>
+      <li>Příjezd od 14:00, odjezd do 10:00. Pozdní odjezd domluvíte na recepci.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-logo"><span class="stripe red" aria-hidden="true"></span>Smrková stráň</p>
+      <p>Horský hotel v Jeseníkách<br>Smrková stráň 1, 788 11 Kouty<br>(fiktivní adresa)</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Recepce</h2>
+      <p>Denně 7:00–22:00<br><a data-phone href="#">+420 …</a><br><a data-email href="#">recepce@…</a></p>
+    </div>
+    <nav aria-label="Odkazy v patičce">
+      <h2 class="footer-h">Stránky</h2>
+      <ul>
+        <li><a href="/pokoje">Pokoje</a></li>
+        <li><a href="/cenik">Ceník</a></li>
+        <li><a href="/rezervace">Rezervace</a></li>
+        <li><a href="/okoli">Okolí</a></li>
+        <li><a href="/o-nas">O nás</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-h">Dnes na hřebeni</h2>
+      <p><strong data-snow>–</strong> cm sněhu<br><span data-lifts></span></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Školní projekt: fiktivní hotel vytvořený pomocí vibe codingu. Fotografie z <a href="https://www.pexels.com">Pexels</a>, autoři v README.</p>
+    <a href="/admin">Administrace</a>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

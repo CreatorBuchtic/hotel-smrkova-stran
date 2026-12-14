@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hotel-smrkova-stran
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

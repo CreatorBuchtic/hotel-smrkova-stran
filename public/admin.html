@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administrace – Smrková stráň</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+
+<section class="login" id="login" hidden>
+  <form id="loginForm" class="login-box">
+    <h1>Administrace</h1>
+    <p class="muted">Horský hotel Smrková stráň</p>
+    <label>Heslo<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="field-error" id="loginError"></p>
+    <button class="btn" type="submit">Přihlásit se</button>
+    <a href="/" class="back">Zpět na web</a>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="admin-bar">
+    <strong>Smrková stráň – administrace</strong>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="reservations" aria-selected="true">Rezervace <span id="newCount" class="count"></span></button>
+      <button role="tab" data-tab="messages" aria-selected="false">Zprávy <span id="msgCount" class="count"></span></button>
+      <button role="tab" data-tab="rooms" aria-selected="false">Pokoje</button>
+      <button role="tab" data-tab="settings" aria-selected="false">Web</button>
+    </nav>
+    <div class="bar-right">
+      <a href="/" target="_blank">Zobrazit web</a>
+      <button class="btn ghost small" id="logout">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <!-- REZERVACE -->
+    <section data-panel="reservations">
+      <div class="panel-head">
+        <h2>Rezervace</h2>
+        <label class="inline">Zobrazit
+          <select id="filter">
+            <option value="aktivni">nové a potvrzené</option>
+            <option value="nova">jen nové</option>
+            <option value="potvrzena">jen potvrzené</option>
+            <option value="zrusena">zrušené</option>
+            <option value="vse">všechny</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Host</th><th>Pokoj</th><th>Termín</th><th>Hosté</th><th>Cena</th><th>Stav</th><th><span class="sr">Akce</span></th></tr></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ZPRÁVY -->
+    <section data-panel="messages" hidden>
+      <div class="panel-head"><h2>Zprávy z kontaktního formuláře</h2></div>
+      <ul class="messages" id="msgList"></ul>
+    </section>
+
+    <!-- POKOJE -->
+    <section data-panel="rooms" hidden>
+      <div class="panel-head">
+        <h2>Pokoje</h2>
+        <button class="btn" id="addRoom">Přidat pokoj</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Název</th><th>Kapacita</th><th>Cena / noc</th><th>m²</th><th>Na webu</th><th><span class="sr">Akce</span></th></tr></thead>
+          <tbody id="roomBody"></tbody>
+        </table>
+      </div>
+
+      <dialog id="roomDialog">
+        <form id="roomForm" method="dialog">
+          <h3 id="roomDialogTitle">Přidat pokoj</h3>
+          <div class="row2">
+            <label>Název<input name="name" required></label>
+            <label>Cena za noc (Kč)<input name="price" type="number" min="1" required></label>
+            <label>Kapacita (osob)<input name="capacity" type="number" min="1" max="12" required></label>
+            <label>Rozloha (m²)<input name="size" type="number" min="1" required></label>
+            <label>Postele<input name="beds"></label>
+            <label>Výhled na
+              <select name="view"><option>les</option><option>hřeben</option><option>údolí</option></select>
+            </label>
+
+          </div>
+          <label>Popis<textarea name="description" rows="3"></textarea></label>
+          <fieldset class="photo-picker">
+            <legend>Fotky pokoje <span class="opt">(první je hlavní, max. 6)</span></legend>
+            <div id="photoPicker"></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="available"> Zobrazit na webu a nabízet k rezervaci</label>
+          <p class="field-error" id="roomError"></p>
+          <div class="dialog-actions">
+            <button class="btn ghost" type="button" id="cancelRoom">Zrušit</button>
+            <button class="btn" type="submit" id="saveRoom">Uložit pokoj</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- NASTAVENÍ WEBU -->
+    <section data-panel="settings" hidden>
+      <div class="panel-head"><h2>Web</h2></div>
+      <form id="settingsForm" class="settings">
+        <fieldset>
+          <legend>Novinka na úvodní stránce</legend>
+          <label class="check"><input type="checkbox" name="bannerOn"> Zobrazit novinku v panelu „Dnes na hřebeni“</label>
+          <label>Text novinky<input name="banner" maxlength="160"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Sněhové zpravodajství</legend>
+          <label>Výška sněhu (cm)<input name="snow" type="number" min="0" max="999"></label>
+          <label>Stav vleků<input name="lifts" maxlength="160"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Kontakt</legend>
+          <div class="row2">
+            <label>Telefon<input name="phone"></label>
+            <label>E-mail<input name="email" type="email"></label>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Uložit změny webu</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="/admin.js"></script>
+</body>
+</html>
